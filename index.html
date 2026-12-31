@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selamat Tahun Baru 2027</title>
+<meta name="claude:search" content="Halaman ucapan Selamat Tahun Baru 2027 bergaya konsol terminal. Teks diketik otomatis, angka 2027 dari blok karakter berubah warna, dan kembang api karakter ASCII meluncur; klik layar untuk menambah kembang api.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#dfe4f6;--panel:#fbfcff;--bar:#e9ecfa;--ink:#1c2348;--a:#9a5b00;--c:#00708a;--p:#b4236b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#070920;--panel:#12163c;--bar:#1c2154;--ink:#e6e9ff;--a:#ffc857;--c:#5ce1e6;--p:#ff6fae}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#070920;--panel:#12163c;--bar:#1c2154;--ink:#e6e9ff;--a:#ffc857;--c:#5ce1e6;--p:#ff6fae}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:14px/1.6 "JetBrains Mono",Consolas,monospace;padding:12px}
+.term{height:100%;display:flex;flex-direction:column;max-width:920px;margin:auto;background:var(--panel);border:1px solid var(--bar);border-radius:10px;overflow:hidden}
+header,footer{background:var(--bar);padding:6px 14px;display:flex;gap:12px;flex-wrap:wrap}
+header b{color:var(--p);letter-spacing:3px}
+footer{font-size:12px;justify-content:space-between}
+.screen{flex:1;position:relative;min-height:0;cursor:crosshair}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.content{position:relative;height:100%;overflow:auto;padding:14px;display:flex;flex-direction:column}
+#log{white-space:pre-wrap;min-height:6.4em;color:var(--c)}
+.hero{margin:auto 0;text-align:center;opacity:0;transition:opacity 1s}
+.hero.on{opacity:1}
+h1{margin:0 0 16px;font-size:clamp(20px,5vw,40px);color:var(--a)}
+pre{margin:0;font:clamp(8px,2.4vw,18px)/1.15 "JetBrains Mono",Consolas,monospace}
+pre span{animation:wave 2.4s linear infinite}
+@keyframes wave{0%,100%{color:var(--a)}33%{color:var(--p)}66%{color:var(--c)}}
+#wish{text-align:center;min-height:3.2em;margin:12px 0 0;font-weight:700}
+.cur{display:inline-block;width:.6em;height:1.1em;background:currentColor;vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){pre span,.cur{animation:none;color:var(--a)}.cur{background:var(--ink)}}
+</style>
+</head>
+<body>
+<main class="term">
+  <header><b aria-hidden="true">●●●</b><span>tamu@tahunbaru: ~</span></header>
+  <section class="screen" id="screen">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="content">
+      <div id="log"></div>
+      <div class="hero" id="hero">
+        <h1>Selamat Tahun Baru</h1>
+        <pre id="year" role="img" aria-label="2027"></pre>
+      </div>
+      <p id="wish"><span id="text"></span> <span class="cur"></span></p>
+    </div>
+  </section>
+  <footer><span><span id="spin">|</span> <span id="clock"></span></span><span>Klik layar atau tekan spasi untuk kembang api</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+
+const font={2:['11111','00001','11111','10000','11111'],0:['11111','10001','10001','10001','11111'],7:['11111','00001','00010','00100','00100']};
+for(let row=0;row<5;row++){
+  let col=0;
+  for(const d of '2027'){
+    for(const bit of font[d][row]){
+      const s=document.createElement('span');
+      s.textContent=bit==='1'?'██':'  ';
+      s.style.animationDelay=(-2.4+col++*0.09)+'s';
+      $('year').append(s);
+    }
+    $('year').append('  ');
+  }
+  $('year').append('\n');
+}
+
+const cv=$('sky'),ctx=cv.getContext('2d');
+let W,H,parts=[];
+function resize(){
+  const r=cv.getBoundingClientRect(),k=devicePixelRatio||1;
+  W=r.width;H=r.height;cv.width=W*k;cv.height=H*k;
+  ctx.setTransform(k,0,0,k,0,0);
+}
+addEventListener('resize',resize);resize();
+function boom(x=W*(.1+Math.random()*.8),y=H*(.1+Math.random()*.55)){
+  const css=getComputedStyle(document.documentElement);
+  const color=css.getPropertyValue(['--a','--c','--p'][Math.random()*3|0]);
+  for(let i=0;i<48;i++){
+    const a=i/48*Math.PI*2,v=1+Math.random()*2.6;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,color});
+  }
+}
+function draw(){
+  ctx.globalCompositeOperation='destination-out';
+  ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation='source-over';
+  ctx.font='700 13px "JetBrains Mono",monospace';
+  for(const p of parts){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.vx*=.98;p.life-=.014;
+    ctx.globalAlpha=Math.max(p.life,0)*.85;ctx.fillStyle=p.color;
+    ctx.fillText(p.life>.65?'@':p.life>.35?'*':'.',Math.round(p.x/8)*8,Math.round(p.y/10)*10);
+  }
+  ctx.globalAlpha=1;
+  parts=parts.filter(p=>p.life>0);
+  requestAnimationFrame(draw);
+}
+if(!calm){
+  draw();
+  setInterval(()=>{if(!document.hidden)boom()},900);
+}
+function fire(x,y){if(!calm)boom(x,y)}
+$('screen').addEventListener('click',e=>{const r=cv.getBoundingClientRect();fire(e.clientX-r.left,e.clientY-r.top)});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();fire()}});
+
+let n=0;
+function tick(){
+  $('clock').textContent=new Date().toLocaleTimeString('id-ID');
+  if(!calm)$('spin').textContent='|/-\\'[n++%4];
+}
+tick();setInterval(tick,250);
+
+async function type(el,str,speed){
+  for(const ch of str){el.textContent+=ch;await sleep(speed)}
+}
+(async()=>{
+  const log=$('log');
+  await type(log,'$ ./rayakan --tahun 2027\n',45);
+  for(const line of ['[ok] menutup tahun 2026','[ok] memuat harapan baru','[ok] menyalakan kembang api']){
+    await sleep(350);await type(log,line+'\n',18);
+  }
+  $('hero').classList.add('on');
+  const wishes=['Semoga sehat dan bahagia selalu.','Semoga semua targetmu tercapai.','Semoga kodemu jalan tanpa error.','Semangat memulai lembaran baru!'];
+  const t=$('text');
+  if(calm){t.textContent=wishes[0];return}
+  for(let i=0;;i=(i+1)%wishes.length){
+    await type(t,wishes[i],55);await sleep(2200);
+    while(t.textContent){t.textContent=t.textContent.slice(0,-1);await sleep(22)}
+    await sleep(300);
+  }
+})();
+</script>
+</body>
+</html>
