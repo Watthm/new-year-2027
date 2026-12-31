@@ -22,7 +22,7 @@ footer{font-size:12px;justify-content:space-between}
 .screen{flex:1;position:relative;min-height:0;cursor:crosshair}
 canvas{position:absolute;inset:0;width:100%;height:100%}
 .content{position:relative;height:100%;overflow:auto;padding:14px;display:flex;flex-direction:column}
-#log{white-space:pre-wrap;min-height:6.4em;color:var(--c)}
+#log{white-space:pre-wrap;min-height:4.8em;color:var(--c)}
 .hero{margin:auto 0;text-align:center;opacity:0;transition:opacity 1s}
 .hero.on{opacity:1}
 h1{margin:0 0 16px;font-size:clamp(20px,5vw,40px);color:var(--a)}
@@ -125,7 +125,7 @@ async function type(el,str,speed){
 (async()=>{
   const log=$('log');
   await type(log,'$ ./rayakan --tahun 2027\n',45);
-  for(const line of ['[ok] menutup tahun 2026','[ok] memuat harapan baru','[ok] menyalakan kembang api']){
+  for(const line of ['[ok] menutup tahun 2026','[ok] menyalakan kembang api']){
     await sleep(350);await type(log,line+'\n',18);
   }
   $('hero').classList.add('on');
